@@ -1,0 +1,422 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+  --color-primary: #FF6600;      /* Naranja */
+  --color-black: #111111;        /* Negro */
+  --color-white: #ffffff;        /* Blanco */
+  --color-gray-light: #f4f4f4;   /* Gris claro */
+  
+  --header-height-mobile: 70px;
+  --header-height-desktop: 90px;
+  --topbar-height: 40px;
+  
+  --shadow-header: 0 4px 20px rgba(0,0,0,0.05);
+  --transition: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   2. TOPBAR (Barra Negra Superior)
+   ========================================= */
+.topbar {
+  display: none; /* Oculto en móvil por defecto */
+  background-color: var(--color-black);
+  color: var(--color-white);
+  height: var(--topbar-height);
+  padding: 0 50px;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10001; /* Encima de todo */
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.topbar__socials {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar__social-link {
+  color: var(--color-white);
+  opacity: 0.7;
+  transition: opacity var(--transition);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.topbar__social-link:hover {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+/* Selector de Idioma */
+.topbar__lang {
+  position: relative;
+  cursor: pointer;
+}
+
+.lang-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.9;
+}
+
+.lang-trigger:hover {
+  color: var(--color-primary);
+}
+
+.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  width: 120px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  border-top: 3px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  padding: 5px 0;
+  margin-top: 10px; /* Un poco de separación */
+}
+
+.lang-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 600;
+}
+
+.lang-item:hover {
+  background-color: var(--color-gray-light);
+  color: var(--color-primary);
+}
+
+/* =========================================
+   3. HEADER PRINCIPAL (Contenedor)
+   ========================================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height-mobile);
+  background-color: var(--color-white);
+  border-bottom: 1px solid #f0f0f0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: var(--shadow-header);
+  transition: all var(--transition);
+}
+
+/* Logo */
+.header__logo {
+  text-align: center;
+  flex-grow: 1; /* Para que ocupe el espacio central en móvil */
+}
+
+.logo-link {
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--color-black);
+  letter-spacing: -0.5px;
+}
+
+.logo-highlight {
+  color: var(--color-primary);
+}
+
+/* Botones Móvil */
+.btn-burger {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--color-black);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+}
+
+.mobile-user-icon {
+  color: var(--color-primary);
+  font-size: 22px;
+  text-decoration: none;
+  width: 40px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* =========================================
+   4. NAVBAR (Menú Desplegable)
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: var(--header-height-mobile);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--header-height-mobile)); /* Ocupa el resto de pantalla */
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%); /* Oculto a la izquierda */
+  transition: transform 0.3s ease-in-out;
+  border-top: 1px solid #eee;
+  overflow-y: auto; /* Scroll si el menú es muy alto */
+}
+
+.navbar.open {
+  transform: translateX(0); /* Visible */
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-black);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #f9f9f9;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+  background-color: #fff8f0;
+}
+
+/* Estilos extra para el bloque negro del menú móvil */
+.mobile-extras {
+  background-color: var(--color-black);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  margin-top: auto; /* Empuja este bloque al final del menú */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mobile-extras p {
+  opacity: 0.8;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.mobile-social-icons {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.mobile-social-link {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.mobile-social-link:hover {
+  color: var(--color-primary);
+}
+
+/* Selector idioma dentro del menú móvil */
+.mobile-lang {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* =========================================
+   5. BOTONES DE ACCIÓN (Escritorio)
+   ========================================= */
+.header__actions {
+  display: none; /* Oculto en móvil */
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: white;
+  text-decoration: none;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   6. MEDIA QUERIES (ESCRITORIO > 900px)
+   ========================================= */
+@media (min-width: 900px) {
+  
+  /* Mostrar Topbar */
+  .topbar {
+    display: flex;
+  }
+
+  /* Ajustar Header Principal */
+  .header {
+    top: var(--topbar-height);
+    height: var(--header-height-desktop);
+    padding: 0 60px;
+  }
+
+  /* Ocultar elementos exclusivos de móvil */
+  .btn-burger, 
+  .mobile-user-icon, 
+  .mobile-extras,
+  .mobile-only-link { 
+    display: none !important; 
+  }
+
+  /* Logo a la izquierda (no centrado) */
+  .header__logo {
+    text-align: left;
+    flex-grow: 0;
+  }
+
+  /* Mostrar botones de acción escritorio */
+  .header__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Transformar Navbar móvil en Menú horizontal */
+  .navbar {
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    background: transparent;
+    border: none;
+    overflow: visible;
+    margin-left: auto;
+    margin-right: 40px;
+    gap: 40px;
+  }
+
+  .nav-link {
+    padding: 0;
+    border: none;
+    font-size: 15px;
+    position: relative;
+    background: transparent;
+  }
+
+  .nav-link:hover {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  /* Efecto subrayado animado */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--color-primary);
+    transition: width 0.3s;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
+/* Contenedor principal en móvil */
+.mobile-lang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* El botón que se pulsa (Texto blanco y centrado) */
+.mobile-trigger {
+  color: white !important; /* Forzamos blanco porque el fondo es negro */
+  justify-content: center;
+  width: 100%;
+  padding: 10px 0;
+}
+
+/* Flechita giratoria */
+.chevron {
+  transition: transform 0.3s ease;
+  margin-left: 5px;
+}
+.chevron.rotate {
+  transform: rotate(180deg);
+}
+
+/* Caja del desplegable */
+.mobile-lang-dropdown {
+  background-color: rgba(255, 255, 255, 0.1); /* Fondo gris transparente */
+  width: 100%;
+  max-width: 200px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: slideDown 0.2s ease-out;
+}
+
+/* Elementos individuales (Opciones) */
+.mobile-lang-item {
+  padding: 12px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.mobile-lang-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-lang-item:hover {
+  background-color: var(--color-primary); /* Naranja al pasar el dedo */
+  color: white;
+}
+
+/* Animación de apertura */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
